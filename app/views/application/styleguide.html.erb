@@ -122,9 +122,9 @@
     </div>
     <label for="icon-input">Icon Input</label>
     <div class="input-group">
-      <span class="input-group-label"><%= image_pack_tag "disagree.svg", alt: "Disagree" %></span>
+      <span class="input-group-label"><%= image_pack_tag "static/images/disagree.svg", alt: "Disagree" %></span>
       <input type="text" id="icon-input" placeholder="This is an example field" />
-      <span class="input-group-label"><%= image_pack_tag "agree.svg", alt: "Agree" %></span>
+      <span class="input-group-label"><%= image_pack_tag "static/images/agree.svg", alt: "Agree" %></span>
     </div>
     <p class="help-text text-right">12/30 character limit</p>
     <label for="example-select">This is a select label</label>
@@ -176,17 +176,17 @@
   <div class="callout">
     <ul class="vertical menu">
       <li><a href="#">
-          <%= image_pack_tag "home.svg", :"aria-hidden" => true %>
+          <%= image_pack_tag "static/images/home.svg", :"aria-hidden" => true %>
           <%= content_tag :span, "Home" %>
         </a></li>
       <li class="menu-divider"></li>
       <li class="menu-text">Manage videos</li>
       <li class="is-active"><a href="#">
-          <%= image_pack_tag "folder-alt.svg", :"aria-hidden" => true %>
+          <%= image_pack_tag "static/images/folder-alt.svg", :"aria-hidden" => true %>
           <%= content_tag :span, "Collections" %>
         </a></li>
       <li><a href="#">
-          <%= image_pack_tag "control-play.svg", :"aria-hidden" => true %>
+          <%= image_pack_tag "static/images/control-play.svg", :"aria-hidden" => true %>
           <%= content_tag :span, "My videos" %>
         </a></li>
     </ul>
@@ -272,20 +272,13 @@
 <h4>Indeterminate state:</h4>
 <form class="file-upload file-upload--uploading">
   <h5 class="medium">Processing, please wait...</h5>
-  <%= inline_svg_pack_tag "static/images/progress-indicator.svg",
-                 class: "progress-indicator--indeterminate" %>
+  <%= render "application/styleguide_progress_indicator", modifier: "indeterminate" %>
 </form>
 
 <h5>Uploading state:</h5>
-<style type="text/css">
-  .styleguide__progress-indicator--fixed .progress-indicator__progress {
-    stroke-dasharray: 126 19;
-  }
-</style>
 <form class="file-upload file-upload--uploading">
   <h6 class="medium">File(s) uploading&hellip; <span data-file-upload-progress>81%</span></h6>
-  <%= inline_svg_pack_tag "static/images/progress-indicator.svg",
-                 class: "styleguide__progress-indicator--fixed" %>
+  <%= render "application/styleguide_progress_indicator", modifier: "progress-81" %>
 </form>
 </div>
 
